@@ -1,0 +1,52 @@
+<!doctype html>
+<!-- Profile banner strip. render.cjs fills in the Lottie placeholder, then seeks frames with window.seek(t). -->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<script src="https://cdn.jsdelivr.net/npm/lottie-web@5.12.2/build/player/lottie.min.js" integrity="sha384-J8C0MvgX4WP58J4N2W99vCKd2J6z99ynOJ5bEfE6jeP7kVTW1drYtv/jzrxM5jbm" crossorigin="anonymous"></script>
+<style>
+  /* ReModule B palette: black ground, cream ink, orange module. */
+  :root { --bg: #020101; --ink: #E4E4D4; --muted: #8d8b80; --accent: #EF520C; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1200px; height: 180px; background: var(--bg); overflow: hidden; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+    color: var(--ink);
+    display: flex; align-items: center; justify-content: space-between; padding: 0 96px;
+  }
+  .text { text-align: right; }
+  .phrase { font-size: 26px; font-weight: 600; letter-spacing: -0.3px; }
+  .phrase b { color: var(--accent); font-weight: 600; }
+  .by { margin-top: 8px; font-size: 14px; font-weight: 500; color: var(--muted); letter-spacing: 0.2px; }
+  /* The Lottie comp is 1920x1080; the mark moves inside x 150-1770, y 330-750. Show that window at 0.135x, about the height of the name block. */
+  .logo { width: 219px; height: 57px; overflow: hidden; position: relative; }
+  #lottie { position: absolute; left: -20.25px; top: -44.55px; width: 259.2px; height: 145.8px; }
+</style>
+</head>
+<body>
+  <div class="logo"><div id="lottie"></div></div>
+  <div class="text">
+    <div class="phrase">A model's training has a cutoff. <b>The world doesn't.</b></div>
+    <div class="by">Junghoon Ghae, Solo Founder of ReModule</div>
+  </div>
+<script>
+  // The whole B story plays once (6.08 s), the final mark holds, then fades out and the loop starts again.
+  const data = {{LOTTIE}};
+  const anim = lottie.loadAnimation({
+    container: document.getElementById('lottie'), renderer: 'svg', loop: false, autoplay: false, animationData: data,
+  });
+  const STORY = (data.op - data.ip) / data.fr;
+  const HOLD = 1.3;
+  const FADE = 0.35;
+  const LOOP = STORY + HOLD + FADE;
+  const box = document.getElementById('lottie');
+  window.seek = (t) => {
+    t = ((t % LOOP) + LOOP) % LOOP;
+    anim.goToAndStop(Math.min(t, STORY - 1 / data.fr) * data.fr, true);
+    box.style.opacity = t > STORY + HOLD ? String(1 - (t - STORY - HOLD) / FADE) : '1';
+  };
+  window.LOOP = LOOP;
+  window.seek(STORY);
+</script>
+</body>
+</html>

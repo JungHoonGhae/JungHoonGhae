@@ -1,3 +1,5 @@
+<img src="assets/banner.gif" width="100%" alt="Junghoon Ghae, Lucas. Solo Founder, ReModule" />
+
 # Hey, I'm Lucas 👋
 
 Junghoon Ghae · Seoul, South Korea.
