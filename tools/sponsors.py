@@ -98,14 +98,14 @@ def render(context: str, total: int, shown: list[dict]) -> str:
     anon = max(0, total - len(shown))
     if context == "profile":
         if total == 0:
-            body = (f'<sub>be the first to <a href="{SPONSOR_URL}">back my work</a>. '
-                    f'one-time is welcome too.</sub>')
+            body = (f'<sub>Be the first to <a href="{SPONSOR_URL}">back my work</a>. '
+                    f'One-time sponsorships are welcome too.</sub>')
         else:
             who = "sponsor" if total == 1 else "sponsors"
             av = _avatars(shown, anon, 22, "assets/anonymous.svg")
-            lead = (f'backed by {av} · ' if av else "")
-            body = (f'<sub>{lead}<strong>{total}</strong> {who} so far '
-                    f'(one-time included). be the next.</sub>')
+            lead = (f'Backed by {av}. ' if av else "")
+            body = (f'<sub>{lead}<strong>{total}</strong> {who} so far, '
+                    f'one-time sponsorships included. Be the next.</sub>')
         return f"{START}\n\n{body}\n\n{END}"
 
     # repo-ko / repo-en: centered avatars + a count line
