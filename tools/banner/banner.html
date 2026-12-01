@@ -1,0 +1,79 @@
+<!doctype html>
+<!-- Profile banner card. render.cjs fills in the theme, avatar and logo placeholders, then seeks frames with window.seek(t). -->
+<html lang="en" data-theme="{{THEME}}">
+<head>
+<meta charset="utf-8" />
+<style>
+  :root {
+    --bg: #111110; --line: #2a2926; --ink: #ecebe2; --muted: #9a988e; --logo-ink: #E4E4D4; --accent: #EF520C;
+  }
+  [data-theme="light"] {
+    --bg: #fbfaf6; --line: #e4e2d9; --ink: #1c1b19; --muted: #6b6960; --logo-ink: #1c1b19;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1200px; height: 300px; background: var(--bg); overflow: hidden; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+    color: var(--ink);
+  }
+  .card {
+    position: absolute; inset: 0; border: 2px solid var(--line); border-radius: 0;
+    display: flex; align-items: center; gap: 44px; padding: 0 64px;
+  }
+  .avatar { width: 168px; height: 168px; border-radius: 50%; object-fit: cover; flex: none;
+    box-shadow: 0 0 0 2px var(--line); }
+  .text { flex: 1; min-width: 0; }
+  .name { font-size: 46px; font-weight: 700; letter-spacing: -0.5px; line-height: 1.1; }
+  .name span { font-weight: 500; color: var(--muted); margin-left: 10px; }
+  .role { margin-top: 12px; font-size: 26px; font-weight: 600; }
+  .role b { color: var(--accent); font-weight: 600; }
+  .line { margin-top: 14px; font-size: 20px; line-height: 1.4; color: var(--muted); max-width: 520px; }
+  .logo { flex: none; width: 300px; }
+  .logo svg { width: 100%; height: auto; display: block; }
+  .logo path[fill="#E4E4D4"] { fill: var(--logo-ink); }
+  .logo .sweep { transform-box: fill-box; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <img class="avatar" src="{{AVATAR}}" alt="" />
+    <div class="text">
+      <div class="name">Junghoon Ghae<span>Lucas</span></div>
+      <div class="role">Solo Founder, <b>ReModule</b></div>
+      <div class="line">Open-source CLIs and MCP servers that let AI agents reach live data and real services.</div>
+    </div>
+    <div class="logo">{{LOGO}}</div>
+  </div>
+<script>
+  // The two gradient fills (the bars inside the E and the inside of the D) sweep in, hold, and sweep out.
+  const LOOP = 4;
+  const sweeps = Array.from(document.querySelectorAll('.logo path[fill^="url("]'));
+  sweeps.forEach((p, i) => {
+    p.classList.add('sweep');
+    p.dataset.delay = String(i * 0.18);
+    // A CSS transform replaces the path's own translate attribute, so carry that offset over.
+    const m = /translate\(([-\d.]+),\s*([-\d.]+)\)/.exec(p.getAttribute('transform') || '');
+    p.dataset.base = m ? `translate(${m[1]}px, ${m[2]}px) ` : '';
+  });
+  const ease = (x) => 1 - Math.pow(1 - x, 3);
+  const clamp = (x) => Math.max(0, Math.min(1, x));
+  window.seek = (t) => {
+    t = ((t % LOOP) + LOOP) % LOOP;
+    for (const p of sweeps) {
+      const d = Number(p.dataset.delay);
+      const inP = ease(clamp((t - 0.15 - d) / 0.8));
+      const outP = ease(clamp((t - 3.05 - d) / 0.6));
+      if (outP > 0) {
+        p.style.transformOrigin = 'right center';
+        p.style.transform = `${p.dataset.base}scaleX(${1 - outP})`;
+      } else {
+        p.style.transformOrigin = 'left center';
+        p.style.transform = `${p.dataset.base}scaleX(${inP})`;
+      }
+    }
+  };
+  window.LOOP = LOOP;
+  window.seek(2);
+</script>
+</body>
+</html>
