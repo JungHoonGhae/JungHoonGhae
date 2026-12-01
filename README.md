@@ -1,8 +1,4 @@
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.gif" />
-  <source media="(prefers-color-scheme: light)" srcset="assets/banner-light.gif" />
-  <img src="assets/banner-light.gif" width="100%" alt="Junghoon Ghae (Lucas), Solo Founder of ReModule" />
-</picture>
+<img src="assets/banner.gif" width="100%" alt="Junghoon Ghae, Lucas. Solo Founder, ReModule" />
 
 # Hey, I'm Lucas 👋
 

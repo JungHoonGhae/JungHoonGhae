@@ -1,11 +1,12 @@
 <!doctype html>
-<!-- Profile banner strip. render.cjs fills in the theme, avatar and logo placeholders, then seeks frames with window.seek(t). -->
-<html lang="en" data-theme="{{THEME}}">
+<!-- Profile banner strip. render.cjs fills in the avatar and Lottie placeholders, then seeks frames with window.seek(t). -->
+<html lang="en">
 <head>
 <meta charset="utf-8" />
+<script src="https://cdn.jsdelivr.net/npm/lottie-web@5.12.2/build/player/lottie.min.js" integrity="sha384-J8C0MvgX4WP58J4N2W99vCKd2J6z99ynOJ5bEfE6jeP7kVTW1drYtv/jzrxM5jbm" crossorigin="anonymous"></script>
 <style>
-  :root { --bg: #0e0e0d; --ink: #f2f1ea; --muted: #8f8d84; --logo-ink: #E4E4D4; --accent: #EF520C; }
-  [data-theme="light"] { --bg: #ffffff; --ink: #161614; --muted: #6f6d66; --logo-ink: #161614; }
+  /* ReModule B palette: black ground, cream ink, orange module. */
+  :root { --bg: #020101; --ink: #E4E4D4; --muted: #8d8b80; --accent: #EF520C; }
   * { margin: 0; padding: 0; box-sizing: border-box; }
   html, body { width: 1200px; height: 180px; background: var(--bg); overflow: hidden; }
   body {
@@ -18,10 +19,9 @@
   .name { font-size: 28px; font-weight: 700; letter-spacing: -0.4px; }
   .role { margin-top: 6px; font-size: 17px; font-weight: 500; color: var(--muted); }
   .role b { color: var(--accent); font-weight: 600; }
-  .logo { width: 330px; }
-  .logo svg { width: 100%; height: auto; display: block; overflow: visible; }
-  .logo path[fill="#E4E4D4"] { fill: var(--logo-ink); }
-  .logo path { transform-box: fill-box; }
+  /* The Lottie comp is 1920x1080; the mark moves inside x 150-1770, y 330-750. Show that window at 0.27x. */
+  .logo { width: 437px; height: 113px; overflow: hidden; position: relative; }
+  #lottie { position: absolute; left: -40.5px; top: -89.1px; width: 518.4px; height: 291.6px; }
 </style>
 </head>
 <body>
@@ -32,42 +32,25 @@
       <div class="role">Solo Founder, <b>ReModule</b></div>
     </div>
   </div>
-  <div class="logo">{{LOGO}}</div>
+  <div class="logo"><div id="lottie"></div></div>
 <script>
-  // 4 s loop: the orange E bar and D draw in from the left, the letters rise in one by one,
-  // the mark holds, then fades out before the loop starts again.
-  const LOOP = 4;
-  const ease = (x) => 1 - Math.pow(1 - x, 3);
-  const clamp = (x) => Math.max(0, Math.min(1, x));
-  const parts = Array.from(document.querySelectorAll('.logo path')).map((p) => {
-    // A CSS transform replaces the path's own translate attribute, so carry that offset over.
-    const m = /translate\(([-\d.]+),\s*([-\d.]+)\)/.exec(p.getAttribute('transform') || '');
-    const box = p.getBBox();
-    const fill = p.getAttribute('fill');
-    return { p, base: m ? `translate(${m[1]}px, ${m[2]}px)` : '', x: box.x,
-             row: m && Number(m[2]) > 1000 ? 1 : 0, orange: fill !== '#E4E4D4' };
+  // The whole B story plays once (6.08 s), the final mark holds, then fades out and the loop starts again.
+  const data = {{LOTTIE}};
+  const anim = lottie.loadAnimation({
+    container: document.getElementById('lottie'), renderer: 'svg', loop: false, autoplay: false, animationData: data,
   });
-  // Orange shapes (and the gradients inside them) draw first; letters follow left to right, top row first.
-  const letters = parts.filter((q) => !q.orange).sort((a, b) => a.row - b.row || a.x - b.x);
-  letters.forEach((q, i) => { q.start = 0.55 + i * 0.12; });
-  parts.filter((q) => q.orange).forEach((q) => { q.start = q.row ? 0.25 : 0.05; });
+  const STORY = (data.op - data.ip) / data.fr;
+  const HOLD = 1.3;
+  const FADE = 0.35;
+  const LOOP = STORY + HOLD + FADE;
+  const box = document.getElementById('lottie');
   window.seek = (t) => {
     t = ((t % LOOP) + LOOP) % LOOP;
-    const out = ease(clamp((t - 3.35) / 0.4));
-    for (const q of parts) {
-      const k = ease(clamp((t - q.start) / (q.orange ? 0.55 : 0.4)));
-      if (q.orange) {
-        q.p.style.transformOrigin = 'left center';
-        q.p.style.transform = `${q.base} scaleX(${k})`;
-        q.p.style.opacity = String(1 - out);
-      } else {
-        q.p.style.transform = `${q.base} translateY(${(1 - k) * 220}px)`;
-        q.p.style.opacity = String(k * (1 - out));
-      }
-    }
+    anim.goToAndStop(Math.min(t, STORY - 1 / data.fr) * data.fr, true);
+    box.style.opacity = t > STORY + HOLD ? String(1 - (t - STORY - HOLD) / FADE) : '1';
   };
   window.LOOP = LOOP;
-  window.seek(2.5);
+  window.seek(STORY);
 </script>
 </body>
 </html>

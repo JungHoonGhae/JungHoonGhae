@@ -1,9 +1,9 @@
 #!/usr/bin/env node
-// Render the profile banner to assets/banner-light.gif and assets/banner-dark.gif.
+// Render the profile banner strip (ReModule B logo motion on the black brand ground) to assets/banner.gif.
 //
 //   NODE_PATH="$(npm root -g)" node tools/banner/render.cjs
 //
-// Needs Playwright (with Chromium) and ffmpeg. Frames go to a temp folder and are deleted afterwards.
+// Needs Playwright (with Chromium), ffmpeg and network access for lottie-web. Frames go to a temp folder and are deleted afterwards.
 const fs = require("fs");
 const os = require("os");
 const path = require("path");
@@ -16,31 +16,30 @@ const FPS = 20;
 const WIDTH = 1200;
 const HEIGHT = 180;
 
-function page(theme) {
+function page() {
   const avatar = "data:image/jpeg;base64," + fs.readFileSync(path.join(HERE, "avatar.jpg")).toString("base64");
-  const logo = fs.readFileSync(path.join(HERE, "remodule.svg"), "utf8").replace(/ width="\d+" height="\d+"/, "");
+  const lottie = fs.readFileSync(path.join(HERE, "remodule-b.json"), "utf8");
   return fs
     .readFileSync(path.join(HERE, "banner.html"), "utf8")
-    .replaceAll("{{THEME}}", theme)
     .replaceAll("{{AVATAR}}", avatar)
-    .replaceAll("{{LOGO}}", logo);
+    .replaceAll("{{LOTTIE}}", lottie);
 }
 
 async function main() {
   const browser = await chromium.launch();
   try {
-    for (const theme of ["light", "dark"]) {
+    {
       const tab = await browser.newPage({ viewport: { width: WIDTH, height: HEIGHT }, deviceScaleFactor: 2 });
-      await tab.setContent(page(theme), { waitUntil: "load" });
+      await tab.setContent(page(), { waitUntil: "load" });
       const loop = await tab.evaluate(() => window.LOOP);
-      const frames = fs.mkdtempSync(path.join(os.tmpdir(), `banner-${theme}-`));
+      const frames = fs.mkdtempSync(path.join(os.tmpdir(), "banner-"));
       const count = Math.round(loop * FPS);
       for (let i = 0; i < count; i++) {
         await tab.evaluate((t) => window.seek(t), i / FPS);
         await tab.screenshot({ path: path.join(frames, `f${String(i).padStart(4, "0")}.png`) });
       }
       await tab.close();
-      const out = path.join(ROOT, "assets", `banner-${theme}.gif`);
+      const out = path.join(ROOT, "assets", "banner.gif");
       const input = ["-framerate", String(FPS), "-i", path.join(frames, "f%04d.png")];
       const palette = path.join(frames, "palette.png");
       execFileSync("ffmpeg", ["-v", "error", "-y", ...input, "-vf", "palettegen=max_colors=128:stats_mode=full", palette]);
