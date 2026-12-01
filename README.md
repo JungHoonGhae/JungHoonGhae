@@ -4,12 +4,6 @@ Junghoon Ghae · Seoul, South Korea.
 
 Solo Founder of **ReModule (리모듈)**, building toward an AI-native company and working with a remote team of overseas freelance developers. The groundwork is open source: CLIs and MCP servers that let AI agents reach live data and real services while people stay in control.
 
-<p align="center">
-  <a href="https://github.com/JungHoonGhae?tab=overview">
-    <img src="https://ghchart.rshah.org/JungHoonGhae" alt="Lucas's GitHub contribution heatmap" />
-  </a>
-</p>
-
 ---
 
 ## Now
@@ -122,6 +116,12 @@ More: <a href="https://github.com/JungHoonGhae/tailbar">tailbar</a> (Tailscale m
 - `2026-10-30` — [claude-statusline v1.7.1](https://github.com/JungHoonGhae/claude-statusline/releases/tag/v1.7.1)
 <!-- releases:end -->
 
+<p align="center">
+  <a href="https://github.com/JungHoonGhae?tab=overview">
+    <img src="https://ghchart.rshah.org/JungHoonGhae" alt="Lucas's GitHub contribution heatmap" />
+  </a>
+</p>
+
 ---
 
 ## Connect
@@ -136,6 +136,6 @@ More: <a href="https://github.com/JungHoonGhae/tailbar">tailbar</a> (Tailscale m
 
 <!-- sponsors:start -->
 
-<sub>backed by <a href="https://github.com/sponsors/JungHoonGhae" title="비공개 후원자 / private sponsor"><img src="assets/anonymous.svg" width="22" height="22" alt="private sponsor" /></a> · <strong>1</strong> sponsor so far (one-time included). be the next.</sub>
+<sub>Backed by <a href="https://github.com/sponsors/JungHoonGhae" title="비공개 후원자 / private sponsor"><img src="assets/anonymous.svg" width="22" height="22" alt="private sponsor" /></a>. <strong>1</strong> sponsor so far, one-time sponsorships included. Be the next.</sub>
 
 <!-- sponsors:end -->
