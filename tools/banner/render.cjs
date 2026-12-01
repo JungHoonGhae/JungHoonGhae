@@ -14,7 +14,7 @@ const HERE = __dirname;
 const ROOT = path.resolve(HERE, "..", "..");
 const FPS = 20;
 const WIDTH = 1200;
-const HEIGHT = 300;
+const HEIGHT = 180;
 
 function page(theme) {
   const avatar = "data:image/jpeg;base64," + fs.readFileSync(path.join(HERE, "avatar.jpg")).toString("base64");

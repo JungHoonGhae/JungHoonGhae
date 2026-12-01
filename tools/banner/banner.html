@@ -1,79 +1,73 @@
 <!doctype html>
-<!-- Profile banner card. render.cjs fills in the theme, avatar and logo placeholders, then seeks frames with window.seek(t). -->
+<!-- Profile banner strip. render.cjs fills in the theme, avatar and logo placeholders, then seeks frames with window.seek(t). -->
 <html lang="en" data-theme="{{THEME}}">
 <head>
 <meta charset="utf-8" />
 <style>
-  :root {
-    --bg: #111110; --line: #2a2926; --ink: #ecebe2; --muted: #9a988e; --logo-ink: #E4E4D4; --accent: #EF520C;
-  }
-  [data-theme="light"] {
-    --bg: #fbfaf6; --line: #e4e2d9; --ink: #1c1b19; --muted: #6b6960; --logo-ink: #1c1b19;
-  }
+  :root { --bg: #0e0e0d; --ink: #f2f1ea; --muted: #8f8d84; --logo-ink: #E4E4D4; --accent: #EF520C; }
+  [data-theme="light"] { --bg: #ffffff; --ink: #161614; --muted: #6f6d66; --logo-ink: #161614; }
   * { margin: 0; padding: 0; box-sizing: border-box; }
-  html, body { width: 1200px; height: 300px; background: var(--bg); overflow: hidden; }
+  html, body { width: 1200px; height: 180px; background: var(--bg); overflow: hidden; }
   body {
     font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
     color: var(--ink);
+    display: flex; align-items: center; justify-content: space-between; padding: 0 88px;
   }
-  .card {
-    position: absolute; inset: 0; border: 2px solid var(--line); border-radius: 0;
-    display: flex; align-items: center; gap: 44px; padding: 0 64px;
-  }
-  .avatar { width: 168px; height: 168px; border-radius: 50%; object-fit: cover; flex: none;
-    box-shadow: 0 0 0 2px var(--line); }
-  .text { flex: 1; min-width: 0; }
-  .name { font-size: 46px; font-weight: 700; letter-spacing: -0.5px; line-height: 1.1; }
-  .name span { font-weight: 500; color: var(--muted); margin-left: 10px; }
-  .role { margin-top: 12px; font-size: 26px; font-weight: 600; }
+  .who { display: flex; align-items: center; gap: 24px; }
+  .avatar { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; }
+  .name { font-size: 28px; font-weight: 700; letter-spacing: -0.4px; }
+  .role { margin-top: 6px; font-size: 17px; font-weight: 500; color: var(--muted); }
   .role b { color: var(--accent); font-weight: 600; }
-  .line { margin-top: 14px; font-size: 20px; line-height: 1.4; color: var(--muted); max-width: 520px; }
-  .logo { flex: none; width: 300px; }
-  .logo svg { width: 100%; height: auto; display: block; }
+  .logo { width: 330px; }
+  .logo svg { width: 100%; height: auto; display: block; overflow: visible; }
   .logo path[fill="#E4E4D4"] { fill: var(--logo-ink); }
-  .logo .sweep { transform-box: fill-box; }
+  .logo path { transform-box: fill-box; }
 </style>
 </head>
 <body>
-  <div class="card">
+  <div class="who">
     <img class="avatar" src="{{AVATAR}}" alt="" />
-    <div class="text">
-      <div class="name">Junghoon Ghae<span>Lucas</span></div>
+    <div>
+      <div class="name">Junghoon Ghae, Lucas</div>
       <div class="role">Solo Founder, <b>ReModule</b></div>
-      <div class="line">Open-source CLIs and MCP servers that let AI agents reach live data and real services.</div>
     </div>
-    <div class="logo">{{LOGO}}</div>
   </div>
+  <div class="logo">{{LOGO}}</div>
 <script>
-  // The two gradient fills (the bars inside the E and the inside of the D) sweep in, hold, and sweep out.
+  // 4 s loop: the orange E bar and D draw in from the left, the letters rise in one by one,
+  // the mark holds, then fades out before the loop starts again.
   const LOOP = 4;
-  const sweeps = Array.from(document.querySelectorAll('.logo path[fill^="url("]'));
-  sweeps.forEach((p, i) => {
-    p.classList.add('sweep');
-    p.dataset.delay = String(i * 0.18);
-    // A CSS transform replaces the path's own translate attribute, so carry that offset over.
-    const m = /translate\(([-\d.]+),\s*([-\d.]+)\)/.exec(p.getAttribute('transform') || '');
-    p.dataset.base = m ? `translate(${m[1]}px, ${m[2]}px) ` : '';
-  });
   const ease = (x) => 1 - Math.pow(1 - x, 3);
   const clamp = (x) => Math.max(0, Math.min(1, x));
+  const parts = Array.from(document.querySelectorAll('.logo path')).map((p) => {
+    // A CSS transform replaces the path's own translate attribute, so carry that offset over.
+    const m = /translate\(([-\d.]+),\s*([-\d.]+)\)/.exec(p.getAttribute('transform') || '');
+    const box = p.getBBox();
+    const fill = p.getAttribute('fill');
+    return { p, base: m ? `translate(${m[1]}px, ${m[2]}px)` : '', x: box.x,
+             row: m && Number(m[2]) > 1000 ? 1 : 0, orange: fill !== '#E4E4D4' };
+  });
+  // Orange shapes (and the gradients inside them) draw first; letters follow left to right, top row first.
+  const letters = parts.filter((q) => !q.orange).sort((a, b) => a.row - b.row || a.x - b.x);
+  letters.forEach((q, i) => { q.start = 0.55 + i * 0.12; });
+  parts.filter((q) => q.orange).forEach((q) => { q.start = q.row ? 0.25 : 0.05; });
   window.seek = (t) => {
     t = ((t % LOOP) + LOOP) % LOOP;
-    for (const p of sweeps) {
-      const d = Number(p.dataset.delay);
-      const inP = ease(clamp((t - 0.15 - d) / 0.8));
-      const outP = ease(clamp((t - 3.05 - d) / 0.6));
-      if (outP > 0) {
-        p.style.transformOrigin = 'right center';
-        p.style.transform = `${p.dataset.base}scaleX(${1 - outP})`;
+    const out = ease(clamp((t - 3.35) / 0.4));
+    for (const q of parts) {
+      const k = ease(clamp((t - q.start) / (q.orange ? 0.55 : 0.4)));
+      if (q.orange) {
+        q.p.style.transformOrigin = 'left center';
+        q.p.style.transform = `${q.base} scaleX(${k})`;
+        q.p.style.opacity = String(1 - out);
       } else {
-        p.style.transformOrigin = 'left center';
-        p.style.transform = `${p.dataset.base}scaleX(${inP})`;
+        q.p.style.transform = `${q.base} translateY(${(1 - k) * 220}px)`;
+        q.p.style.opacity = String(k * (1 - out));
       }
     }
   };
   window.LOOP = LOOP;
-  window.seek(2);
+  window.seek(2.5);
 </script>
 </body>
 </html>
