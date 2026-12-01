@@ -2,7 +2,7 @@
 
 Junghoon Ghae · Seoul, South Korea.
 
-CEO of **ReModule (리모듈)**, building toward an AI-native company. The groundwork is open source: CLIs and MCP servers that let AI agents reach live data and real services while people stay in control. Also CTO at **Ilwall Interactive ((주)일월인터렉티브)**.
+Solo Founder of **ReModule (리모듈)**, building toward an AI-native company and working with a remote team of overseas freelance developers. The groundwork is open source: CLIs and MCP servers that let AI agents reach live data and real services while people stay in control. Also CTO at **Ilwall Interactive ((주)일월인터렉티브)**.
 
 <p align="center">
   <a href="https://github.com/JungHoonGhae?tab=overview">
