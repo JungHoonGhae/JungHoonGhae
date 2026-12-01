@@ -107,7 +107,7 @@ More: <a href="https://github.com/JungHoonGhae/tailbar">tailbar</a> (Tailscale m
 
 ## Talks & Highlights
 
-| | |
+| Role | Detail |
 |---|---|
 | **Instructor, FastCampus** (2026.08) | Parts 1 and 2 of 「[4주 완성] 나만의 AI 자동매매 시스템 제작」 ([course](https://fastcampus.co.kr/fin_thecamp_aitrading)). Connecting AI to brokerage data, as the developer of tossinvest-cli. |
 | **Developer Ambassador** (2026.08 to now) | 1st cohort, [Next Securities](https://www.nextsecurities.com/ko/). |
