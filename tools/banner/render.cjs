@@ -17,11 +17,9 @@ const WIDTH = 1200;
 const HEIGHT = 180;
 
 function page() {
-  const avatar = "data:image/jpeg;base64," + fs.readFileSync(path.join(HERE, "avatar.jpg")).toString("base64");
   const lottie = fs.readFileSync(path.join(HERE, "remodule-b.json"), "utf8");
   return fs
     .readFileSync(path.join(HERE, "banner.html"), "utf8")
-    .replaceAll("{{AVATAR}}", avatar)
     .replaceAll("{{LOTTIE}}", lottie);
 }
 
