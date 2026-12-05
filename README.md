@@ -113,9 +113,9 @@ More: <a href="https://github.com/JungHoonGhae/tailbar">tailbar</a> (Tailscale m
 ## Recently shipped
 
 <!-- releases:start -->
-- `2026-12-03` — [nochrome v0.1.0](https://github.com/JungHoonGhae/nochrome/releases/tag/v0.1.0)
+- `2026-12-05` — [binstudio v0.1.4](https://github.com/JungHoonGhae/binstudio/releases/tag/v0.1.4)
+- `2026-12-04` — [nochrome v0.1.1](https://github.com/JungHoonGhae/nochrome/releases/tag/v0.1.1)
 - `2026-12-02` — [openkakao-cli v1.19.5](https://github.com/JungHoonGhae/openkakao-cli/releases/tag/v1.19.5)
-- `2026-12-02` — [tossinvest-cli v0.58.1](https://github.com/JungHoonGhae/tossinvest-cli/releases/tag/v0.58.1)
 <!-- releases:end -->
 
 <p align="center">
