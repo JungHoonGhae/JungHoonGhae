@@ -113,9 +113,9 @@ More: <a href="https://github.com/JungHoonGhae/tailbar">tailbar</a> (Tailscale m
 ## Recently shipped
 
 <!-- releases:start -->
+- `2026-12-30` — [openkakao-cli v1.20.0](https://github.com/JungHoonGhae/openkakao-cli/releases/tag/v1.20.0)
 - `2026-12-28` — [claude-statusline v1.8.3](https://github.com/JungHoonGhae/claude-statusline/releases/tag/v1.8.3)
 - `2026-12-28` — [tossinvest-cli v0.59.0](https://github.com/JungHoonGhae/tossinvest-cli/releases/tag/v0.59.0)
-- `2026-12-28` — [openkakao-cli v1.19.6](https://github.com/JungHoonGhae/openkakao-cli/releases/tag/v1.19.6)
 <!-- releases:end -->
 
 <p align="center">
